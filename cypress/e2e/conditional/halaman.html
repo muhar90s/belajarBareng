@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nilai Ujian 0 - 100</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .angka {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Nilai Ujian dari 0 sampai 100</h1>
+    <div class="angka" id="output">...</div>
+    <!-- <button onclick="generateRandom()">Generate Angka</button> -->
+
+    <script>
+        function generateRandom() {
+            const angka = Math.floor(Math.random() * 101); // 0 - 100
+            document.getElementById('output').textContent = angka;
+        }
+
+        // Generate pertama kali saat halaman dibuka -->
+        generateRandom();
+    </script>
+</body>
+
+</html>

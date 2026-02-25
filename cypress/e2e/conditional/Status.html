@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Status Pesanan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+
+        .status-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px auto;
+            width: 300px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .pending {
+            background-color: #f0ad4e;
+        }
+
+        .processing {
+            background-color: #5bc0de;
+        }
+
+        .delivered {
+            background-color: #5cb85c;
+        }
+
+        .cancelled {
+            background-color: #d9534f;
+        }
+
+        .unknown {
+            background-color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Status Pesanan</h1>
+    <div id="statusBox" class="status-box">Memuat status...</div>
+
+    <script>
+        const statusBox = document.getElementById('statusBox');
+
+        // Data status dan pesan
+        const statusData = [
+            { status: 'pending', text: 'Menunggu konfirmasi', className: 'pending' },
+            { status: 'processing', text: 'Sedang diproses', className: 'processing' },
+            { status: 'delivered', text: 'Pesanan selesai', className: 'delivered' },
+            { status: 'cancelled', text: 'Pesanan dibatalkan', className: 'cancelled' },
+
+        ];
+
+        // Ambil status secara acak
+        const randomIndex = Math.floor(Math.random() * statusData.length);
+        const currentStatus = statusData[randomIndex];
+
+        // Tampilkan di UI
+        statusBox.textContent = currentStatus.text;
+        statusBox.className = 'status-box ' + currentStatus.className;
+    </script>
+
+</body>
+
+</html>
